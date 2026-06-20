@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gulfraz General Store — Sab Kuch Milta Hai, Guarantee Nahi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #1B4332;
+      --gold: #F4A300;
+      --cream: #FFF8F0;
+      --red: #C1121F;
+      --dark: #0D1F17;
+      --font-en: 'Syne', sans-serif;
+      --font-ur: 'Noto Nastaliq Urdu', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-en);
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--green);
+      border-bottom: 4px solid var(--gold);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 1.2rem;
+      padding: 0.2rem 0.5rem;
+      cursor: pointer;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 1.5rem 4rem;
+      position: relative;
+      background:
+        linear-gradient(rgba(13, 31, 23, 0.82), rgba(27, 67, 50, 0.88)),
+        url('images/shopoutside.jpeg') center/cover no-repeat;
+    }
+
+    .hero-stamp {
+      position: absolute;
+      top: 5.5rem;
+      right: 1.5rem;
+      border: 3px dashed var(--gold);
+      color: var(--gold);
+      padding: 0.4rem 0.8rem;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      transform: rotate(8deg);
+      opacity: 0.9;
+      background: rgba(27, 67, 50, 0.6);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.7rem;
+      padding: 0.3rem 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      transform: rotate(-2deg);
+      border: 3px solid var(--cream);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      font-weight: 800;
+      color: var(--cream);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      text-shadow: 4px 4px 0 var(--green), 6px 6px 0 var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-urdu {
+      font-family: var(--font-ur);
+      font-size: clamp(1.4rem, 5vw, 2.4rem);
+      color: var(--gold);
+      direction: rtl;
+      margin-bottom: 1.25rem;
+      line-height: 1.8;
+    }
+
+    .hero-tagline {
+      font-size: clamp(0.95rem, 3vw, 1.2rem);
+      color: rgba(255, 248, 240, 0.85);
+      max-width: 520px;
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--red);
+      color: var(--cream);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.85rem 2rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 3px solid var(--cream);
+      transform: rotate(1.5deg);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .hero-cta:hover {
+      transform: rotate(-1deg) scale(1.04);
+      background: #9B0E19;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      color: var(--gold);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: var(--green);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.75rem;
+      transform: rotate(-1deg);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 800;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+    }
+
+    /* ── WHY GULFRAZ ── */
+    #why {
+      background: var(--cream);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--cream);
+      border: 4px solid var(--green);
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      transition: transform 0.25s;
+    }
+
+    .card:nth-child(1) { transform: rotate(-1.2deg); }
+    .card:nth-child(2) { transform: rotate(0.8deg); }
+    .card:nth-child(3) { transform: rotate(-0.5deg); }
+    .card:nth-child(4) { transform: rotate(1.3deg); }
+
+    .card:hover { transform: rotate(0deg) translateY(-4px); }
+
+    .card-num {
+      position: absolute;
+      top: -14px;
+      left: 1rem;
+      background: var(--gold);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.75rem;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--green);
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-top: 0.5rem;
+    }
+
+    .card .urdu-text {
+      font-family: var(--font-ur);
+      direction: rtl;
+      font-size: 1.05rem;
+      line-height: 2;
+    }
+
+    /* ── UDHAAR ── */
+    #udhaar {
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+      background: var(--green);
+    }
+
+    .udhaar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .warning-sign {
+      background: var(--cream);
+      border: 6px solid var(--red);
+      padding: 2.5rem 2rem;
+      position: relative;
+      box-shadow: 8px 8px 0 var(--red);
+      transform: rotate(-0.8deg);
+      cursor: default;
+    }
+
+    .warning-sign:hover .warning-main {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 30%, 50%, 70%, 90% { transform: translateX(-4px); }
+      20%, 40%, 60%, 80% { transform: translateX(4px); }
+    }
+
+    .warning-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .warning-main {
+      font-family: var(--font-ur);
+      font-size: clamp(1.6rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--red);
+      direction: rtl;
+      line-height: 1.9;
+      display: inline-block;
+    }
+
+    .warning-sub {
+      font-size: 0.85rem;
+      color: var(--green);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 0.75rem;
+    }
+
+    .udhaar-notices {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .notice {
+      background: rgba(255, 248, 240, 0.08);
+      border: 2px dashed var(--gold);
+      color: var(--cream);
+      padding: 1rem 1.5rem;
+      font-size: 0.95rem;
+      text-align: left;
+      transform: rotate(0.3deg);
+    }
+
+    .notice:nth-child(even) { transform: rotate(-0.4deg); }
+
+    .notice:hover {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      background: var(--cream);
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+    }
+
+    .gallery-header {
+      max-width: 1100px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .masonry {
+      columns: 1;
+      column-gap: 1.25rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 540px) { .masonry { columns: 2; } }
+    @media (min-width: 900px) { .masonry { columns: 3; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      position: relative;
+      background: white;
+      padding: 0.75rem 0.75rem 3rem;
+      border: 3px solid var(--green);
+      box-shadow: 4px 4px 0 var(--gold);
+      transition: transform 0.35s ease;
+      cursor: pointer;
+    }
+
+    .gallery-item:nth-child(odd) { transform: rotate(-1.5deg); }
+    .gallery-item:nth-child(even) { transform: rotate(1.2deg); }
+
+    .gallery-item:hover {
+      transform: rotate(0deg) scale(1.02);
+      z-index: 10;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      filter: saturate(1.05);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      background: var(--green);
+      color: var(--cream);
+      font-size: 0.78rem;
+      padding: 0.5rem 0.75rem;
+      font-weight: 600;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s, transform 0.3s;
+    }
+
+    .gallery-item:hover .gallery-caption {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .polaroid-label {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--gold);
+      color: var(--green);
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      text-transform: uppercase;
+      transform: rotate(12deg);
+    }
+
+    /* ── SHAYARI ── */
+    #shayari {
+      background: var(--dark);
+      max-width: 100%;
+      padding: 5rem 1.5rem;
+    }
+
+    .shayari-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .shayari-inner .section-title { color: var(--gold); }
+    .shayari-inner .section-sub { color: rgba(255,248,240,0.6); }
+
+    .poems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .poem-card {
+      background: var(--cream);
+      padding: 2rem 1.75rem;
+      border: 2px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .poem-card::before {
+      content: '✦';
+      position: absolute;
+      top: 0.75rem;
+      right: 1rem;
+      color: var(--gold);
+      font-size: 1.2rem;
+      opacity: 0.5;
+    }
+
+    .poem-card:nth-child(1) { transform: rotate(-1deg); }
+    .poem-card:nth-child(2) { transform: rotate(0.6deg); background: #FFF0D4; }
+    .poem-card:nth-child(3) { transform: rotate(-0.7deg); }
+    .poem-card:nth-child(4) {
+      transform: rotate(1deg);
+      background: var(--green);
+      color: var(--cream);
+      border-color: var(--cream);
+    }
+
+    .poem-card:nth-child(4)::before { color: var(--gold); }
+
+    .poem-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--green);
+      margin-bottom: 1rem;
+      opacity: 0.7;
+    }
+
+    .poem-card:nth-child(4) .poem-label { color: var(--gold); }
+
+    .poem-text {
+      font-size: 1rem;
+      line-height: 1.85;
+      white-space: pre-line;
+    }
+
+    .poem-text.urdu {
+      font-family: var(--font-ur);
+      direction: rtl;
+      font-size: 1.15rem;
+      line-height: 2.2;
+    }
+
+    .poem-card:nth-child(4) .poem-text {
+      font-family: var(--font-en);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #reviews {
+      background: var(--cream);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review {
+      background: white;
+      border: 3px solid var(--green);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .review-stars {
+      color: var(--gold);
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 0.95rem;
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+
+    .review-author {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .review-badge {
+      position: absolute;
+      top: -12px;
+      right: 1rem;
+      background: var(--red);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      text-transform: uppercase;
+    }
+
+    .google-fake {
+      margin-top: 2.5rem;
+      text-align: center;
+      padding: 1.5rem;
+      border: 2px dashed var(--green);
+      background: rgba(27, 67, 50, 0.05);
+    }
+
+    .google-fake p {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .google-fake strong {
+      color: var(--green);
+      font-size: 1.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--green);
+      color: var(--cream);
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+      opacity: 0.75;
+      margin-bottom: 2rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-link {
+      display: inline-block;
+      background: rgba(255, 248, 240, 0.1);
+      border: 2px solid var(--gold);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.6rem 1rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social-link:hover {
+      background: var(--gold);
+      color: var(--green);
+      transform: rotate(-2deg);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      opacity: 0.5;
+      border-top: 1px solid rgba(255,248,240,0.15);
+      padding-top: 1.5rem;
+    }
+
+    .footer-stamp {
+      display: inline-block;
+      margin-top: 1rem;
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transform: rotate(-3deg);
+    }
+
+    /* ── MARQUEE BANNER ── */
+    .marquee-wrap {
+      background: var(--gold);
+      color: var(--green);
+      overflow: hidden;
+      padding: 0.6rem 0;
+      border-top: 3px solid var(--green);
+      border-bottom: 3px solid var(--green);
+    }
+
+    .marquee {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 25s linear infinite;
+    }
+
+    .marquee span {
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0 2rem;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0; right: 0;
+        background: var(--green);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+        border-bottom: 4px solid var(--gold);
+        gap: 0.75rem;
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-toggle { display: block; }
+
+      .hero-stamp {
+        top: 4.5rem;
+        right: 0.75rem;
+        font-size: 0.55rem;
+      }
+
+      section { padding: 3.5rem 1.25rem; }
+
+      .warning-sign { padding: 1.75rem 1.25rem; }
+
+      .gallery-caption {
+        opacity: 1;
+        transform: translateY(0);
+        position: relative;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        margin-top: 0.5rem;
+      }
+
+      .gallery-item { padding-bottom: 0.75rem; }
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Gulfraz GS</div>
+    <button class="nav-toggle" aria-label="Menu" onclick="toggleNav()">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#why" onclick="closeNav()">Why Uncle?</a></li>
+      <li><a href="#udhaar" onclick="closeNav()">Udhaar Policy</a></li>
+      <li><a href="#gallery" onclick="closeNav()">Gallery</a></li>
+      <li><a href="#shayari" onclick="closeNav()">Shayari</a></li>
+      <li><a href="#reviews" onclick="closeNav()">Reviews</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-stamp">Est. 1994 · Mood: Unpredictable</div>
+    <div class="hero-badge">★ Legend Status ★</div>
+    <h1>Gulfraz<br>General Store</h1>
+    <p class="hero-urdu">جہاں سب کچھ ملتا ہے، سوائے عزت کے</p>
+    <p class="hero-tagline">"Aao, dekho, kharido... ya mat kharido. Humein kya farak parta hai."</p>
+    <a href="#udhaar" class="hero-cta">Udhaar Policy Dekho →</a>
+    <div class="hero-scroll">↓ Scroll karo, free hai ↓</div>
+  </header>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee" id="marquee">
+      <span>🛒 Cash Only · No Udhaar · No Refunds · No Feelings · </span>
+      <span>🛒 Cash Only · No Udhaar · No Refunds · No Feelings · </span>
+      <span>🛒 Cash Only · No Udhaar · No Refunds · No Feelings · </span>
+      <span>🛒 Cash Only · No Udhaar · No Refunds · No Feelings · </span>
+    </div>
+  </div>
+
+  <!-- WHY GULFRAZ -->
+  <section id="why">
+    <span class="section-label reveal">Section 01</span>
+    <h2 class="section-title reveal">Why Gulfraz Uncle?</h2>
+    <p class="section-sub reveal">Kyunki options hain nahi. Aur honestly? Tumhein bhi pata hai yeh best option hai.</p>
+
+    <div class="cards-grid">
+      <div class="card reveal">
+        <div class="card-num">1</div>
+        <p>30 saal se dukaan chal rahi hai, isliye nahi ke hum ache hain, balke isliye ke koi aur nahi khula.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">2</div>
+        <p class="urdu-text">Uncle ka mood check karo pehle, phir daam pocho</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">3</div>
+        <p>Gulfraz Uncle Google se zyada jaanta hai — unsolicited advice <em>free mein</em>.</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-num">4</div>
+        <p>Expiry date? Uncle kehte hain: <strong>"Yeh toh approximate hai."</strong> Science uncle ki mutabiq.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UDHAAR -->
+  <section id="udhaar">
+    <div class="udhaar-inner">
+      <span class="section-label reveal" style="background:var(--red);color:var(--cream);">⚠ Important</span>
+      <div class="warning-sign reveal">
+        <div class="warning-icon">🚫</div>
+        <p class="warning-main">کشمیر آزاد ہونے تک اُدھار بند ہے</p>
+        <p class="warning-sub">Kashmir Azaad Honey Tak Udhaar Band Hai</p>
+      </div>
+
+      <div class="udhaar-notices">
+        <div class="notice reveal">🤝 Haath mein haath do, Gulfraz Uncle ka saath do — lekin udhaar mat maango.</div>
+        <div class="notice reveal">📋 Udhaar maangne wale ka naam ROZ blackboard pe likhte hain. Fame chahiye? Udhaar maango.</div>
+        <div class="notice reveal">💍 Pehle udhaar, phir rishta? Nahi bhai, nahi. Rishta bhi nahi, udhaar bhi nahi.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="gallery-header">
+      <span class="section-label reveal">Section 03</span>
+      <h2 class="section-title reveal">Dukaan Ki Tasveerain</h2>
+      <p class="section-sub reveal">Har kone mein history hai. Aur dust. Mostly dust.</p>
+    </div>
+
+    <div class="masonry" id="galleryGrid"></div>
+  </section>
+
+  <!-- SHAYARI -->
+  <section id="shayari">
+    <div class="shayari-inner">
+      <span class="section-label reveal">Section 04</span>
+      <h2 class="section-title reveal">Uncle Ki Shayari</h2>
+      <p class="section-sub reveal">Ghalib ne kaha tha kuch. Uncle ne usse better kuch keh diya. Probably.</p>
+
+      <div class="poems-grid">
+        <div class="poem-card reveal">
+          <div class="poem-label">Ghazal № 1</div>
+          <div class="poem-text urdu">آیا، دیکھا، واپس گیا
+Uncle نے price بتایا
+بندہ رو کے گھر گیا</div>
+        </div>
+        <div class="poem-card reveal">
+          <div class="poem-label">Roman Urdu Special</div>
+          <div class="poem-text">Tum filter lagao Instagram pe,
+Uncle lagata hai hisaab pe.
+Dono ka result same aata hai —
+Jhooth.</div>
+        </div>
+        <div class="poem-card reveal">
+          <div class="poem-label">Real Talk</div>
+          <div class="poem-text">Main sasta dhundne aaya tha
+Gulfraz Uncle ne itna mehnga bataya
+ke mujhe apni auqaat yaad aa gayi</div>
+        </div>
+        <div class="poem-card reveal">
+          <div class="poem-label">Gen-Z Uncut</div>
+          <div class="poem-text">No cap, Uncle fr said "yeh toh fixed price hai"
+bro said fixed
+bro said fixed in 2024
+we are not the same</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="reviews">
+    <span class="section-label reveal">Section 05</span>
+    <h2 class="section-title reveal">Customer Reviews</h2>
+    <p class="section-sub reveal">100% verified. 0% edited. Uncle ne khud likhwaye hain.</p>
+
+    <div class="reviews-grid">
+      <div class="review reveal">
+        <span class="review-badge">Verified</span>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Uncle ne galat change diya lekin itni confidence se diya ke maine sorry bol diya."</p>
+        <p class="review-author">— Ahmed, Regular Customer</p>
+      </div>
+      <div class="review reveal">
+        <span class="review-badge">Verified</span>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Item nahi tha, but uncle ne 20 minute lecture diya. Worth it."</p>
+        <p class="review-author">— Sana, Confused Visitor</p>
+      </div>
+      <div class="review reveal">
+        <span class="review-badge">Verified</span>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Came for milk. Left with unsolicited marriage advice. 10/10."</p>
+        <p class="review-author">— Abdullah, Now Engaged</p>
+      </div>
+    </div>
+
+    <div class="google-fake reveal">
+      <p>Google Rating</p>
+      <strong>4.9 ★</strong>
+      <p style="margin-top:0.5rem;">(Uncle ne khud 67 reviews likhe hain. Humne count nahi kiye.)</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Gulfraz General Store</div>
+    <p class="footer-tagline">© Gulfraz General Store — Sab kuch milta hai, guarantee nahi</p>
+
+    <div class="social-links">
+      <a href="#" class="social-link" onclick="return false;">📱 WhatsApp (Uncle respond nahi karta)</a>
+      <a href="#" class="social-link" onclick="return false;">📸 Instagram (Private hai, follow request pending since 2019)</a>
+      <a href="#" class="social-link" onclick="return false;">📍 Google Maps (Uncle ne pin galat lagaya hai)</a>
+    </div>
+
+    <div class="footer-stamp">Quality · Questionable · Consistent</div>
+    <p class="footer-copy">Made with sarcasm &amp; chai. Gulfraz Uncle approved (probably).</p>
+  </footer>
+
+  <script>
+    const galleryData = [
+      { src: 'images/shopkeeper.jpeg', caption: 'The legend himself. NPC mode: ON since 1994.' },
+      { src: 'images/shopitems.jpeg', caption: 'Ye imported hai... import kahan se? Uncle ko nahi pata.' },
+      { src: 'images/shopitems(2).jpeg', caption: 'Item mil gaya? Khud dhundha? Shukriya, tum hi manager ho.' },
+      { src: 'images/shopinterfaceleftangle.jpeg', caption: 'Yeh shelf khud organize ki thi, complain mat karo.' },
+      { src: 'images/fridge.jpeg', caption: 'Fridge mein sab fresh hai... definition of fresh may vary.' },
+      { src: 'images/lays.jpeg', caption: 'Lays ki variety itni hai ke decision paralysis ho jati hai.' },
+      { src: 'images/bench.jpeg', caption: 'Bench pe baithe raho, bill khud ban jayega (nahi banega).' },
+      { src: 'images/customer.jpeg', caption: 'Customer satisfaction? Yahan sirf customer hai, satisfaction alag department hai.' }
+    ];
+
+    const grid = document.getElementById('galleryGrid');
+    galleryData.forEach((item, i) => {
+      const el = document.createElement('div');
+      el.className = 'gallery-item reveal';
+      el.innerHTML = `
+        <span class="polaroid-label">Fig. ${i + 1}</span>
+        <img src="${item.src}" alt="Gulfraz General Store" loading="lazy">
+        <div class="gallery-caption">${item.caption}</div>
+      `;
+      grid.appendChild(el);
+    });
+
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    function closeNav() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    document.querySelectorAll('.gallery-item').forEach((item) => {
+      item.addEventListener('mousemove', (e) => {
+        const rect = item.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        item.style.transform = `rotate(${x * 4}deg) rotateX(${-y * 3}deg) scale(1.02)`;
+      });
+      item.addEventListener('mouseleave', () => {
+        item.style.transform = '';
+      });
+    });
+  </script>
+</body>
+</html>
